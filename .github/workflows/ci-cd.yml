@@ -1,0 +1,64 @@
+name: SecureAxis CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: secureaxis_admin
+          POSTGRES_PASSWORD: SecretPGPassword2026!
+          POSTGRES_DB: secureaxis_db_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node_version: '20'
+
+    # Backend Tasks
+    - name: Install backend dependencies
+      run: |
+        cd backend
+        npm install
+
+    - name: Compile backend TypeScript
+      run: |
+        cd backend
+        npm run build
+
+    # Frontend Tasks
+    - name: Install frontend dependencies
+      run: |
+        cd frontend
+        npm install
+
+    - name: Build Next.js application
+      run: |
+        cd frontend
+        npm run build
+      env:
+        NEXT_PUBLIC_API_URL: http://localhost:5000

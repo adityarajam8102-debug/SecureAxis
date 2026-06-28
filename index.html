@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureAxis | Modern Cybersecurity Learning Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="navigateTo('landing')">
+        <div class="logo-icon"></div>
+        <span style="font-family: 'Orbitron', sans-serif; letter-spacing: 1px;">SECURE<span class="neon-text-blue">AXIS</span></span>
+      </a>
+      <nav>
+        <ul class="nav-menu" id="nav-links">
+          <li><a class="nav-link active" onclick="navigateTo('landing')">Home</a></li>
+          <li><a class="nav-link" id="nav-dash" onclick="navigateTo('dashboard')">Dashboard</a></li>
+          
+          <li class="nav-item-dropdown">
+            <a class="nav-link">Academics <i data-lucide="chevron-down" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle;"></i></a>
+            <div class="dropdown-content">
+              <a onclick="navigateTo('roadmaps')"><i data-lucide="map" style="width: 14px; margin-right: 6px;"></i> Roadmaps</a>
+              <a onclick="navigateTo('courses')"><i data-lucide="book-open" style="width: 14px; margin-right: 6px;"></i> Courses</a>
+              <a onclick="navigateTo('labs')"><i data-lucide="terminal" style="width: 14px; margin-right: 6px;"></i> Cyber Labs</a>
+              <a onclick="navigateTo('vms')"><i data-lucide="cpu" style="width: 14px; margin-right: 6px;"></i> VM Launchpad</a>
+            </div>
+          </li>
+          
+          <li class="nav-item-dropdown">
+            <a class="nav-link">Sandbox & Arena <i data-lucide="chevron-down" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle;"></i></a>
+            <div class="dropdown-content">
+              <a onclick="navigateTo('playground')"><i data-lucide="flask-conical" style="width: 14px; margin-right: 6px;"></i> Cyber Playground</a>
+              <a onclick="navigateTo('tools')"><i data-lucide="wrench" style="width: 14px; margin-right: 6px;"></i> Built-in Tools</a>
+              <a onclick="navigateTo('ctf')"><i data-lucide="flag" style="width: 14px; margin-right: 6px;"></i> CTF Arena</a>
+              <a onclick="navigateTo('ai')"><i data-lucide="bot" style="width: 14px; margin-right: 6px;"></i> AI Assistant</a>
+            </div>
+          </li>
+
+          <li class="nav-item-dropdown">
+            <a class="nav-link">Career Hub <i data-lucide="chevron-down" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle;"></i></a>
+            <div class="dropdown-content">
+              <a onclick="navigateTo('bugbounty')"><i data-lucide="alert-octagon" style="width: 14px; margin-right: 6px;"></i> Bug Bounty Hub</a>
+              <a onclick="navigateTo('career')"><i data-lucide="briefcase" style="width: 14px; margin-right: 6px;"></i> Career Center</a>
+              <a onclick="navigateTo('resources')"><i data-lucide="library" style="width: 14px; margin-right: 6px;"></i> Resources Library</a>
+              <a onclick="navigateTo('blog')"><i data-lucide="newspaper" style="width: 14px; margin-right: 6px;"></i> Company Blog</a>
+            </div>
+          </li>
+          
+          <li><a class="nav-link" onclick="navigateTo('community')">Community</a></li>
+          <li><a class="nav-link" id="nav-admin-link" onclick="navigateTo('admin')" style="display: none; color: var(--neon-pink);">Admin</a></li>
+        </ul>
+      </nav>
+      
+      <div id="auth-buttons">
+        <button class="btn-cyber-secondary" style="padding: 8px 16px; margin-right: 12px;" onclick="navigateTo('login')">Login</button>
+        <button class="btn-cyber-primary" style="padding: 8px 16px;" onclick="navigateTo('register')">Register</button>
+      </div>
+      
+      <div id="user-profile-nav" style="display: none; align-items: center; gap: 12px;">
+        <span id="nav-user-coins" class="neon-text-pink" style="font-family: 'Orbitron', sans-serif; font-weight: bold;">🪙 0</span>
+        <span id="nav-user-xp" class="neon-text-green" style="font-family: 'Orbitron', sans-serif; font-weight: bold; cursor: pointer;" onclick="navigateTo('dashboard')">0 XP</span>
+        <div style="width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--neon-blue); display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary);">
+          <i data-lucide="user" style="width: 18px; height: 18px; color: var(--neon-blue);"></i>
+        </div>
+        <button class="btn-cyber-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Pages Wrapper -->
+  <main id="app-content">
+
+    <!-- 1. LANDING PAGE -->
+    <section id="page-landing" class="page-section">
+      <div style="position: relative; padding: 120px 0 80px; overflow: hidden; background: #07080c;">
+        <div class="cyber-grid-bg"></div>
+        <div class="gradient-overlay"></div>
+        <div class="container" style="text-align: center; max-width: 800px;">
+          <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--neon-blue); padding: 6px 16px; border-radius: 50px; margin-bottom: 24px;">
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--neon-blue); text-transform: uppercase; letter-spacing: 1px;">Platform Launch v1.0</span>
+          </div>
+          <h1 style="font-family: 'Orbitron', sans-serif; font-size: 3.5rem; line-height: 1.1; margin-bottom: 24px; font-weight: 900;">
+            MASTER CYBERSECURITY<br>
+            <span class="neon-text-blue" style="background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">THROUGH DIRECT ACTION</span>
+          </h1>
+          <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 36px; line-height: 1.6;">
+            A professional, gamified training center for ethical hacking, network analysis, secure coding, and active defenses.
+          </p>
+          <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 60px;">
+            <button class="btn-cyber-primary" onclick="navigateTo('dashboard')">Enter User Dashboard <i data-lucide="arrow-right" style="width: 16px;"></i></button>
+            <button class="btn-cyber-secondary" onclick="navigateTo('roadmaps')">Explore Roadmaps</button>
+          </div>
+          <!-- Landing Stats -->
+          <div class="grid-3" style="margin-top: 40px;">
+            <div class="glass-panel" style="padding: 24px; text-align: center;">
+              <h3 style="font-family: Orbitron; font-size: 2.2rem; color: var(--neon-blue);">24,500+</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Active Students</p>
+            </div>
+            <div class="glass-panel" style="padding: 24px; text-align: center;">
+              <h3 style="font-family: Orbitron; font-size: 2.2rem; color: var(--neon-green);">1.2M+</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Flags Defeated</p>
+            </div>
+            <div class="glass-panel" style="padding: 24px; text-align: center;">
+              <h3 style="font-family: Orbitron; font-size: 2.2rem; color: var(--neon-purple);">98%</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Career Success Rate</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Learn With Us -->
+      <div style="padding: 80px 0; background: var(--bg-primary);">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 48px;">
+            <h2 style="font-family: Orbitron; font-size: 2rem; margin-bottom: 12px;">WHY LEARN WITH US?</h2>
+            <p style="color: var(--text-secondary);">Enterprise-grade training environments that bypass traditional boring lectures.</p>
+          </div>
+          <div class="grid-3">
+            <div class="glass-panel" style="padding: 32px;">
+              <div style="width: 48px; height: 48px; background: rgba(0, 240, 255, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i data-lucide="terminal" style="color: var(--neon-blue);"></i>
+              </div>
+              <h3 style="margin-bottom: 12px; font-family: Orbitron;">In-Browser Sandboxes</h3>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;">Interactive Docker environments and command interfaces available in one click without complex local installs.</p>
+            </div>
+            <div class="glass-panel" style="padding: 32px;">
+              <div style="width: 48px; height: 48px; background: rgba(57, 255, 20, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i data-lucide="award" style="color: var(--neon-green);"></i>
+              </div>
+              <h3 style="margin-bottom: 12px; font-family: Orbitron;">Gamified Progression</h3>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;">Earn XP, levels, badges, and coins as you defeat security labs. Spend coins to unlock custom badges and hints.</p>
+            </div>
+            <div class="glass-panel" style="padding: 32px;">
+              <div style="width: 48px; height: 48px; background: rgba(189, 0, 255, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <i data-lucide="bot" style="color: var(--neon-purple);"></i>
+              </div>
+              <h3 style="margin-bottom: 12px; font-family: Orbitron;">AI Cyber Mentor</h3>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;">Get instant script reviews, payload assistance, and step-by-step CTF explanations from our AI mentor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Plans -->
+      <div style="padding: 80px 0; background: var(--bg-secondary); border-top: 1px solid var(--border-glass);">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 48px;">
+            <h2 style="font-family: Orbitron; font-size: 2rem; margin-bottom: 12px;">CHOOSE YOUR ACCESS TIER</h2>
+            <p style="color: var(--text-secondary);">Start for free, upgrade to unlock advanced machines, VMs, and AI mentoring.</p>
+          </div>
+          <div class="grid-3">
+            <!-- Free Plan -->
+            <div class="glass-panel" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 style="font-family: Orbitron; margin-bottom: 8px; color: var(--text-secondary);">CADET (FREE)</h3>
+                <h4 style="font-size: 2rem; font-family: Orbitron; margin-bottom: 20px;">$0 <span style="font-size: 1rem; color: var(--text-secondary);">/ month</span></h4>
+                <ul style="list-style: none; margin-bottom: 30px; display: flex; flex-direction: column; gap: 12px; color: var(--text-secondary); font-size: 0.95rem;">
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Basic Learning Roadmaps</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Introductory Web & Linux Labs</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Community Forum Access</li>
+                  <li style="text-decoration: line-through; opacity: 0.5;"><i data-lucide="x" style="color: var(--neon-pink); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Dynamic VM Spawning</li>
+                  <li style="text-decoration: line-through; opacity: 0.5;"><i data-lucide="x" style="color: var(--neon-pink); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> AI Cyber Assistant Access</li>
+                </ul>
+              </div>
+              <button class="btn-cyber-secondary" style="width: 100%;" onclick="subscribeTier('FREE')">Current Access</button>
+            </div>
+            <!-- Premium Plan -->
+            <div class="glass-panel" style="padding: 32px; border-color: var(--neon-blue); box-shadow: var(--shadow-blue); display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="background: var(--neon-blue); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; display: inline-block; margin-bottom: 12px; text-transform: uppercase;">Most Popular</div>
+                <h3 style="font-family: Orbitron; margin-bottom: 8px; color: var(--neon-blue);">OPERATOR (PREMIUM)</h3>
+                <h4 style="font-size: 2rem; font-family: Orbitron; margin-bottom: 20px;">$29 <span style="font-size: 1rem; color: var(--text-secondary);">/ month</span></h4>
+                <ul style="list-style: none; margin-bottom: 30px; display: flex; flex-direction: column; gap: 12px; color: var(--text-secondary); font-size: 0.95rem;">
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> All 30 Learning Roadmaps</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Dynamic VM Spawner (Kali, Parrot OS)</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Interactive Tools & Exploit Search</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> AI Cyber Assistant (24/7 Mentorship)</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Career ATS Resume Scanner</li>
+                </ul>
+              </div>
+              <button class="btn-cyber-primary" style="width: 100%;" onclick="subscribeTier('PREMIUM')">Upgrade to Operator</button>
+            </div>
+            <!-- Enterprise Plan -->
+            <div class="glass-panel" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <h3 style="font-family: Orbitron; margin-bottom: 8px; color: var(--neon-purple);">SQUAD (ENTERPRISE)</h3>
+                <h4 style="font-size: 2rem; font-family: Orbitron; margin-bottom: 20px;">Custom <span style="font-size: 1rem; color: var(--text-secondary);">/ quote</span></h4>
+                <ul style="list-style: none; margin-bottom: 30px; display: flex; flex-direction: column; gap: 12px; color: var(--text-secondary); font-size: 0.95rem;">
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Group Analytics & Admin Panel</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Dedicated Kubernetes Clusters</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Custom Challenge Builder</li>
+                  <li><i data-lucide="check" style="color: var(--neon-green); width: 16px; margin-right: 6px; display: inline-block; vertical-align: middle;"></i> Direct Mentor Support via Discord</li>
+                </ul>
+              </div>
+              <button class="btn-cyber-secondary" style="width: 100%;" onclick="subscribeTier('ENTERPRISE')">Contact Enterprise sales</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div style="padding: 60px 0; background: var(--bg-primary); border-top: 1px solid var(--border-glass);">
+        <div class="container" style="max-width: 600px; text-align: center;">
+          <h3 style="font-family: Orbitron; margin-bottom: 12px;">SUBSCRIBE FOR THREAT INTELLIGENCE</h3>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px;">Get weekly CVE reviews, vulnerability walkthroughs, and platform updates.</p>
+          <div style="display: flex; gap: 8px;">
+            <input type="email" id="newsletter-email" placeholder="agent@secureaxis.com" style="flex: 1; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+            <button class="btn-cyber-primary" onclick="subscribeNewsletter()">Subscribe</button>
+          </div>
+          <div id="newsletter-feedback" style="margin-top: 12px; font-weight: bold; font-size: 0.9rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. AUTHENTICATION PAGES -->
+    <section id="page-login" class="page-section" style="display: none; padding: 80px 0;">
+      <div class="container" style="max-width: 460px;">
+        <div class="glass-panel" style="padding: 40px;">
+          <h2 style="font-family: Orbitron; margin-bottom: 24px; text-align: center;">LOG INTO <span class="neon-text-blue">SECUREAXIS</span></h2>
+          <form onsubmit="handleAuth(event, 'login')">
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">Email Address</label>
+              <input type="email" id="login-email" required placeholder="name@domain.com" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+            </div>
+            <div style="margin-bottom: 24px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <label style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">Password</label>
+                <a onclick="toggleForgotPass(true)" style="font-size: 0.8rem; color: var(--neon-blue); cursor: pointer; text-decoration: underline;">Forgot?</a>
+              </div>
+              <input type="password" id="login-password" required placeholder="••••••••" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+            </div>
+            <button class="btn-cyber-primary" type="submit" style="width: 100%;">Establish Secure Tunnel</button>
+          </form>
+
+          <div style="margin: 20px 0; text-align: center; font-size: 0.85rem; color: var(--text-muted);">OR SIGN IN WITH</div>
+          <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+            <button class="btn-cyber-secondary" style="flex: 1; padding: 8px;" onclick="handleOAuthMock('Google')"><i data-lucide="chrome" style="width: 16px; margin-right: 6px;"></i> Google</button>
+            <button class="btn-cyber-secondary" style="flex: 1; padding: 8px;" onclick="handleOAuthMock('GitHub')"><i data-lucide="github" style="width: 16px; margin-right: 6px;"></i> GitHub</button>
+          </div>
+
+          <div style="margin-top: 24px; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+            No account? <a onclick="navigateTo('register')" style="color: var(--neon-blue); cursor: pointer; text-decoration: underline;">Create one here</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forgot Password View (Simulated) -->
+    <section id="page-forgot" class="page-section" style="display: none; padding: 80px 0;">
+      <div class="container" style="max-width: 460px;">
+        <div class="glass-panel" style="padding: 40px;">
+          <h2 style="font-family: Orbitron; margin-bottom: 12px; text-align: center;">FORGOT CREDENTIALS</h2>
+          <p style="color: var(--text-secondary); text-align: center; font-size: 0.9rem; margin-bottom: 24px;">Input your email and we'll dispatch a secure recovery token to verify your agent authorization.</p>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">Email Address</label>
+            <input type="email" id="forgot-email" placeholder="name@domain.com" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+          </div>
+          <button class="btn-cyber-primary" style="width: 100%;" onclick="sendRecoveryToken()">Request Recovery Tunnel</button>
+          <div id="forgot-feedback" style="margin-top: 16px; text-align: center; font-weight: bold; color: var(--neon-green);"></div>
+          <div style="margin-top: 24px; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+            Remember credentials? <a onclick="toggleForgotPass(false)" style="color: var(--neon-blue); cursor: pointer; text-decoration: underline;">Back to Login</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-register" class="page-section" style="display: none; padding: 80px 0;">
+      <div class="container" style="max-width: 460px;">
+        <div class="glass-panel" style="padding: 40px;">
+          <h2 style="font-family: Orbitron; margin-bottom: 24px; text-align: center;">INITIALIZE AGENT</h2>
+          <form onsubmit="handleAuth(event, 'register')">
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">Agent Call Sign / Name</label>
+              <input type="text" id="reg-name" required placeholder="e.g., Neo" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+            </div>
+            <div style="margin-bottom: 20px;">
+              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">Email Address</label>
+              <input type="email" id="reg-email" required placeholder="agent@secureaxis.com" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+            </div>
+            <div style="margin-bottom: 24px;">
+              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase;">Password</label>
+              <input type="password" id="reg-password" required placeholder="••••••••" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+            </div>
+            <button class="btn-cyber-primary" type="submit" style="width: 100%;">Create Core Account</button>
+          </form>
+
+          <div style="margin: 20px 0; text-align: center; font-size: 0.85rem; color: var(--text-muted);">OR REGISTER WITH</div>
+          <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+            <button class="btn-cyber-secondary" style="flex: 1; padding: 8px;" onclick="handleOAuthMock('Google')"><i data-lucide="chrome" style="width: 16px; margin-right: 6px;"></i> Google</button>
+            <button class="btn-cyber-secondary" style="flex: 1; padding: 8px;" onclick="handleOAuthMock('GitHub')"><i data-lucide="github" style="width: 16px; margin-right: 6px;"></i> GitHub</button>
+          </div>
+
+          <div style="margin-top: 24px; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+            Already registered? <a onclick="navigateTo('login')" style="color: var(--neon-blue); cursor: pointer; text-decoration: underline;">Login here</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Email Verification Modal overlay (Simulated) -->
+    <div id="verify-email-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center;">
+      <div class="glass-panel" style="max-width: 440px; width: 100%; padding: 32px; text-align: center; margin: 0 16px;">
+        <i data-lucide="shield-alert" style="width: 48px; height: 48px; color: var(--neon-purple); margin-bottom: 16px;"></i>
+        <h3 style="font-family: Orbitron; margin-bottom: 12px;">EMAIL VERIFICATION REQUIRED</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">We dispatched a validation token code to your mailbox. Input the token below to confirm agent authorization.</p>
+        <input type="text" id="verify-token-input" placeholder="e.g., 883901" style="width: 120px; text-align: center; font-size: 1.25rem; letter-spacing: 2px; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace; margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto;">
+        <button class="btn-cyber-primary" onclick="submitEmailVerification()">Verify Secure Session</button>
+        <div id="verify-feedback" style="margin-top: 12px; font-weight: bold; color: var(--neon-pink);"></div>
+      </div>
+    </div>
+
+    <!-- 3. USER DASHBOARD -->
+    <section id="page-dashboard" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <!-- Dashboard Header -->
+        <div class="glass-panel" style="padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 32px;">
+          <div>
+            <h2 style="font-family: Orbitron; margin-bottom: 6px;">WELCOME AGENT, <span id="dash-user-name" class="neon-text-blue">STUDENT</span></h2>
+            <p style="color: var(--text-secondary);">Core system status: <span class="neon-text-green">ONLINE</span> • Threat status: SECURE • Access Level: <span id="dash-user-tier" class="neon-text-purple" style="font-weight: bold;">FREE PLAN</span></p>
+          </div>
+          <div style="display: flex; gap: 24px; text-align: center;">
+            <div>
+              <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Level</span>
+              <span id="dash-user-level" style="font-family: Orbitron; font-size: 1.6rem; color: var(--neon-purple); font-weight: bold;">1</span>
+            </div>
+            <div>
+              <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">XP Accumulated</span>
+              <span id="dash-user-xp" style="font-family: Orbitron; font-size: 1.6rem; color: var(--neon-green); font-weight: bold;">0</span>
+            </div>
+            <div>
+              <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Streak</span>
+              <span style="font-family: Orbitron; font-size: 1.6rem; color: var(--neon-pink); font-weight: bold;">🔥 <span id="dash-user-streak">1</span> Days</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Left Column: Courses -->
+          <div class="glass-panel" style="padding: 24px; grid-column: span 2;">
+            <h3 style="font-family: Orbitron; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="book-open" style="color: var(--neon-blue);"></i> CURRENT COURSES
+            </h3>
+            <div id="dashboard-courses-list" style="display: flex; flex-direction: column; gap: 16px;">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Notes Section in Dashboard -->
+            <div style="margin-top: 32px; border-top: 1px solid var(--border-glass); padding-top: 24px;">
+              <h3 style="font-family: Orbitron; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; color: var(--neon-blue);">
+                <i data-lucide="file-edit" style="color: var(--neon-blue);"></i> SECURE NOTES DEPOSITORY
+              </h3>
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <input type="text" id="dashboard-note-title" placeholder="Note Title (e.g. Nmap Commands)" style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+                <button class="btn-cyber-primary" style="padding: 10px 16px;" onclick="saveUserNote()">Save Note</button>
+              </div>
+              <textarea id="dashboard-note-content" placeholder="Type secret payload notes or lab codes here..." rows="4" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit; margin-bottom: 16px;"></textarea>
+              
+              <h4 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">Saved Notes</h4>
+              <div id="saved-notes-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Filled dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Challenges & Daily Exercises -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="glass-panel" style="padding: 24px;">
+              <h3 style="font-family: Orbitron; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+                <i data-lucide="zap" style="color: var(--neon-green);"></i> DAILY RECON
+              </h3>
+              <!-- Daily Quiz Widget -->
+              <div style="border: 1px solid var(--border-glass); border-radius: 8px; padding: 16px; margin-bottom: 16px; background: rgba(255, 255, 255, 0.02);">
+                <h4 style="font-size: 0.95rem; margin-bottom: 12px; color: var(--neon-blue);">Daily Knowledge Check</h4>
+                <p id="daily-quiz-question" style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-secondary);"></p>
+                <div id="daily-quiz-options" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;"></div>
+                <div id="daily-quiz-feedback" style="font-size: 0.9rem; font-weight: 600;"></div>
+              </div>
+              <!-- Achievements list -->
+              <div>
+                <h4 style="font-size: 0.95rem; margin-bottom: 12px; color: var(--neon-purple);">Achievements Unlocked</h4>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;" id="dashboard-badges-container">
+                  <span class="glass-panel" style="font-size: 0.8rem; padding: 6px 12px; border-color: var(--neon-blue); color: var(--neon-blue); display: inline-flex; align-items: center; gap: 4px;">
+                    <i data-lucide="shield-check" style="width: 12px; height: 12px;"></i> First Login
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shop Item / Unlockables -->
+            <div class="glass-panel" style="padding: 24px;">
+              <h3 style="font-family: Orbitron; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; color: var(--neon-pink);">
+                <i data-lucide="shopping-bag" style="color: var(--neon-pink);"></i> COINS OUTPOST
+              </h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;">Spend earned gold coins to unlock exclusive custom profile achievements.</p>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--border-glass); border-radius: 6px; background: rgba(255,255,255,0.02);">
+                  <div>
+                    <span style="font-weight: 600; font-size: 0.9rem; display: block;">"Master Infiltrator" Badge</span>
+                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Showcase flag skills.</span>
+                  </div>
+                  <button class="btn-cyber-primary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="buyStoreBadge('Master Infiltrator', 50)">🪙 50</button>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border: 1px solid var(--border-glass); border-radius: 6px; background: rgba(255,255,255,0.02);">
+                  <div>
+                    <span style="font-weight: 600; font-size: 0.9rem; display: block;">"Active Defender" Badge</span>
+                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Showcase SOC skills.</span>
+                  </div>
+                  <button class="btn-cyber-primary" style="padding: 4px 10px; font-size: 0.8rem;" onclick="buyStoreBadge('Active Defender', 75)">🪙 75</button>
+                </div>
+              </div>
+              <div id="shop-feedback" style="margin-top: 12px; font-weight: bold; text-align: center; font-size: 0.85rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ROADMAPS PAGE -->
+    <section id="page-roadmaps" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">CYBERSECURITY ROADMAPS</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Structured node-based pathways to guide your technical learning checkpoints.</p>
+        
+        <!-- Filter search box -->
+        <div style="margin-bottom: 24px; position: relative;">
+          <input type="text" id="roadmap-search-input" placeholder="Search roadmaps... (e.g., Ethical Hacking, API Security, Cloud)" oninput="filterRoadmaps()" style="width: 100%; max-width: 400px; padding: 12px 40px 12px 16px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+          <i data-lucide="search" style="position: absolute; left: 360px; top: 14px; width: 18px; color: var(--text-muted);"></i>
+        </div>
+
+        <div class="tabs-header" id="roadmaps-tabs" style="gap: 8px;">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div id="roadmap-content">
+          <!-- Node flow chart container -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COURSES PAGE -->
+    <section id="page-courses" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">INTERACTIVE COURSES</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Comprehensive training courses featuring integrated guides, quizzes, and micro-assessments.</p>
+        
+        <div class="grid-3" id="courses-grid-container">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Course Viewer Modal Overlay -->
+        <div id="course-viewer" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; overflow-y: auto;">
+          <div style="max-width: 1000px; margin: 40px auto; background: var(--bg-secondary); border: 1px solid var(--border-glass); border-radius: 12px; padding: 32px; position: relative;">
+            <button onclick="closeCourseViewer()" style="position: absolute; right: 24px; top: 24px; background: transparent; border: none; color: #fff; cursor: pointer; font-size: 1.5rem;"><i data-lucide="x"></i></button>
+            <h2 id="course-view-title" style="font-family: Orbitron; margin-bottom: 24px;">Course Title</h2>
+            
+            <div class="grid-3" style="grid-template-columns: 280px 1fr; gap: 24px;">
+              <!-- Sidebar lesson navigation -->
+              <div style="border-right: 1px solid var(--border-glass); padding-right: 20px;">
+                <h4 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 12px;">Lessons</h4>
+                <div id="course-view-lessons-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+              </div>
+              <!-- Content pane -->
+              <div>
+                <!-- Video player if exists -->
+                <div id="lesson-video-container" style="margin-bottom: 24px; border: 1px solid var(--border-glass); border-radius: 8px; overflow: hidden; background: #000; aspect-ratio: 16/9; display: none;">
+                  <video id="lesson-video-player" controls style="width: 100%; height: 100%;">
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                
+                <div id="lesson-html-content" style="margin-bottom: 32px; line-height: 1.7; font-size: 1.05rem;"></div>
+                
+                <!-- Expanded Tab System for Course items -->
+                <div class="tabs-header">
+                  <button class="tab-btn active" id="btn-tab-quiz" onclick="switchLessonTab('quiz')">Interactive Quiz</button>
+                  <button class="tab-btn" id="btn-tab-flash" onclick="switchLessonTab('flash')">Flashcards</button>
+                  <button class="tab-btn" id="btn-tab-cheatsheet" onclick="switchLessonTab('cheatsheet')">Cheat Sheet & PDF Notes</button>
+                  <button class="tab-btn" id="btn-tab-assignment" onclick="switchLessonTab('assignment')">Assignments & Capstone</button>
+                </div>
+                
+                <div id="lesson-tab-quiz-content" style="padding: 16px; border: 1px solid var(--border-glass); border-radius: 8px;">
+                  <!-- Dynamic quiz question -->
+                </div>
+                
+                <div id="lesson-tab-flash-content" style="display: none; padding: 16px; border: 1px solid var(--border-glass); border-radius: 8px; text-align: center;">
+                  <div id="flashcard-box" style="padding: 40px; background: var(--bg-tertiary); border: 1px solid var(--border-glass); border-radius: 8px; cursor: pointer; transition: all 0.3s;" onclick="flipFlashcard()">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 16px;">Click card to flip</p>
+                    <h3 id="flashcard-text" style="font-size: 1.25rem;">Question text?</h3>
+                  </div>
+                  <div style="display: flex; justify-content: center; gap: 12px; margin-top: 16px;">
+                    <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="prevFlashcard()"><i data-lucide="chevron-left" style="width: 14px;"></i> Previous</button>
+                    <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="nextFlashcard()">Next <i data-lucide="chevron-right" style="width: 14px;"></i></button>
+                  </div>
+                </div>
+
+                <div id="lesson-tab-cheatsheet-content" style="display: none; padding: 16px; border: 1px solid var(--border-glass); border-radius: 8px; line-height: 1.6;">
+                  <h4 style="color: var(--neon-blue); margin-bottom: 12px;">Lesson Reference Cheat Sheet</h4>
+                  <pre style="background: var(--bg-tertiary); padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); font-family: monospace; color: var(--neon-green); font-size: 0.9rem;" id="course-cheatsheet-text"></pre>
+                  <div style="margin-top: 16px; display: flex; gap: 12px;">
+                    <a href="#" class="btn-cyber-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="alert('Downloading PDF Lesson Notes to local resources folder...')"><i data-lucide="download" style="width: 14px;"></i> Download PDF Notes</a>
+                    <a href="#" class="btn-cyber-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="alert('Downloading vulnerability Cheat Sheet...')"><i data-lucide="file-text" style="width: 14px;"></i> Save Cheat Sheet</a>
+                  </div>
+                </div>
+
+                <div id="lesson-tab-assignment-content" style="display: none; padding: 16px; border: 1px solid var(--border-glass); border-radius: 8px; line-height: 1.6;">
+                  <h4 style="color: var(--neon-purple); margin-bottom: 12px;">Course Capstone Assignment</h4>
+                  <div style="background: rgba(255,255,255,0.01); border: 1px solid var(--border-glass); border-radius: 6px; padding: 16px; margin-bottom: 16px;">
+                    <p style="font-weight: 600; margin-bottom: 8px;">Lab Challenge:</p>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="course-assignment-description">Complete the target SQLi bypass lab, extract the administrator hashes from the database records, crack them, and write a professional markdown vulnerability report explaining the threat and remediation steps.</p>
+                  </div>
+                  <button class="btn-cyber-primary" style="font-size: 0.85rem; padding: 8px 16px;" onclick="alert('Submit report files dynamically inside the course assignment portal.')">Submit Capstone Project</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LABS PAGE -->
+    <section id="page-labs" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">CYBER LABS</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Practice offensive and defensive commands inside browser-based interactive sandboxes.</p>
+        
+        <div class="grid-3" id="labs-grid-container" style="margin-bottom: 32px;">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Terminal Lab Interactive Console Modal -->
+        <div id="lab-workspace" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #07080c; z-index: 1000; display: flex; flex-direction: column;">
+          <header style="height: 64px; border-bottom: 1px solid var(--border-glass); display: flex; justify-content: space-between; align-items: center; padding: 0 24px; background: var(--bg-secondary);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="logo-icon" style="width: 20px; height: 20px;"></span>
+              <span style="font-family: Orbitron; font-weight: bold;" id="lab-workspace-title">Lab Title</span>
+              <span id="lab-workspace-difficulty" class="glass-panel" style="font-size: 0.75rem; padding: 2px 8px; border-color: var(--neon-blue); color: var(--neon-blue);">Beginner</span>
+            </div>
+            <button onclick="closeLabWorkspace()" class="btn-cyber-secondary" style="padding: 6px 12px;"><i data-lucide="log-out" style="width: 14px;"></i> Leave Lab</button>
+          </header>
+          
+          <div style="flex: 1; display: grid; grid-template-columns: 420px 1fr; overflow: hidden;">
+            <!-- Left pane: Objectives & Documentation -->
+            <div style="border-right: 1px solid var(--border-glass); padding: 24px; overflow-y: auto; background: var(--bg-secondary);">
+              <h3 style="font-size: 1.1rem; margin-bottom: 16px; color: var(--neon-blue);">Lab Objectives</h3>
+              <ul id="lab-objectives-list" style="list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px;"></ul>
+              
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 20px; margin-bottom: 24px;">
+                <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--neon-green);">Walkthrough & Guidance</h4>
+                <p id="lab-walkthrough-text" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;"></p>
+              </div>
+
+              <!-- Flag Submission Area -->
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 20px;">
+                <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--neon-pink);">Submit Flag</h4>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="submitted-flag-input" placeholder="SECUREAXIS{...}" style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+                  <button class="btn-cyber-primary" style="padding: 10px 16px;" onclick="submitLabFlag()">Submit</button>
+                </div>
+                <div id="flag-submission-feedback" style="margin-top: 12px; font-weight: 600; font-size: 0.9rem;"></div>
+              </div>
+            </div>
+            
+            <!-- Right pane: Console Terminal / Simulators -->
+            <div style="position: relative; display: flex; flex-direction: column; background: #000;">
+              <!-- Virtual Terminal Shell -->
+              <div id="terminal-interface" style="display: flex; flex-direction: column; height: 100%;">
+                <div style="flex: 1; padding: 20px; font-family: monospace; font-size: 0.95rem; color: var(--neon-green); overflow-y: auto; white-space: pre-wrap;" id="terminal-screen-buffer"></div>
+                <div style="height: 48px; border-top: 1px solid #1a1a24; display: flex; align-items: center; padding: 0 16px;">
+                  <span style="color: var(--neon-blue); font-family: monospace; margin-right: 8px; font-weight: bold;">agent@secureaxis:~$</span>
+                  <input type="text" id="terminal-cmd-input" style="flex: 1; background: transparent; border: none; outline: none; color: #fff; font-family: monospace; font-size: 0.95rem;" placeholder="Type commands here... (e.g., 'help', 'ls -la', 'cat readme.txt')">
+                </div>
+              </div>
+
+              <!-- Web Vuln Form Simulator -->
+              <div id="web-sim-interface" style="display: none; padding: 40px; display: flex; align-items: center; justify-content: center; height: 100%;">
+                <!-- SQLi Form mockup -->
+                <div id="sqli-form-widget" style="width: 100%; max-width: 400px; padding: 32px; border: 1px solid var(--border-glass); border-radius: 12px; background: var(--bg-secondary);">
+                  <h3 style="font-family: Orbitron; margin-bottom: 20px; text-align: center;">Vulnerable Login Portal</h3>
+                  <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">USERNAME</label>
+                    <input type="text" id="sqli-user-input" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff;">
+                  </div>
+                  <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">PASSWORD</label>
+                    <input type="password" id="sqli-pass-input" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff;">
+                  </div>
+                  <button class="btn-cyber-primary" style="width: 100%;" onclick="submitSqliSim()">Log In</button>
+                  <div id="sqli-sim-feedback" style="margin-top: 16px; text-align: center; color: var(--neon-pink); font-size: 0.9rem;"></div>
+                </div>
+
+                <!-- XSS Form mockup -->
+                <div id="xss-form-widget" style="width: 100%; max-width: 500px; display: none; padding: 32px; border: 1px solid var(--border-glass); border-radius: 12px; background: var(--bg-secondary);">
+                  <h3 style="font-family: Orbitron; margin-bottom: 20px;">Public Guestbook</h3>
+                  <div style="border: 1px solid var(--border-glass); border-radius: 8px; height: 160px; overflow-y: auto; padding: 12px; margin-bottom: 16px; background: var(--bg-tertiary);" id="xss-comments-stream"></div>
+                  <div style="display: flex; gap: 8px;">
+                    <input type="text" id="xss-comment-input" placeholder="Type a comment..." style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff;">
+                    <button class="btn-cyber-primary" style="padding: 10px 16px;" onclick="submitXssSim()">Post</button>
+                  </div>
+                </div>
+
+                <!-- JWT Lab Panel mockup -->
+                <div id="jwt-lab-widget" style="width: 100%; max-width: 600px; display: none; padding: 24px; border: 1px solid var(--border-glass); border-radius: 12px; background: var(--bg-secondary);">
+                  <h3 style="font-family: Orbitron; margin-bottom: 16px;">JWT Manipulation Workshop</h3>
+                  <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 16px;">The platform session token cookie checks if <code>role === 'admin'</code>. Re-encode the payload with your edits, sign, and write it below.</p>
+                  <div style="margin-bottom: 12px;">
+                    <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Authorization Cookie value</label>
+                    <textarea id="jwt-lab-input" rows="3" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace; font-size: 0.85rem;"></textarea>
+                  </div>
+                  <button class="btn-cyber-primary" style="width: 100%;" onclick="submitJwtLabSim()">Submit Cookie Token</button>
+                  <div id="jwt-lab-feedback" style="margin-top: 12px; font-weight: bold; text-align: center;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VM LAUNCHPAD PAGE -->
+    <section id="page-vms" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">VIRTUAL MACHINES PLATFORM</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Launch interactive sandbox OS environments directly inside your browser container.</p>
+        
+        <div class="grid-3" id="vms-grid-container">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Remote Desktop GUI Simulator Modal -->
+        <div id="vnc-desktop-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 1000; flex-direction: column;">
+          <header style="height: 60px; background: var(--bg-secondary); border-bottom: 1px solid var(--border-glass); display: flex; justify-content: space-between; align-items: center; padding: 0 24px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 12px; height: 12px; border-radius: 50%; background: var(--neon-green);"></div>
+              <span style="font-family: Orbitron; font-weight: bold;" id="vnc-desktop-title">Kali Linux Container</span>
+              <span id="vnc-desktop-ip" class="neon-text-blue" style="font-family: monospace;">10.10.231.42</span>
+            </div>
+            <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="closeVncDesktop()"><i data-lucide="power"></i> Destroy Instance</button>
+          </header>
+          
+          <div style="flex: 1; position: relative; background: #111; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+            <!-- GUI Desktop simulator canvas -->
+            <div style="width: 100%; max-width: 1024px; aspect-ratio: 4/3; background: #000; border: 2px solid var(--border-glass); border-radius: 8px; position: relative; box-shadow: 0 0 30px rgba(0,0,0,0.8);">
+              <!-- Top bar of simulation OS -->
+              <div style="height: 32px; background: #222; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; border-bottom: 1px solid #333;">
+                <div style="display: flex; gap: 8px;">
+                  <span style="font-size: 0.8rem; color: #aaa; font-weight: bold;">Applications</span>
+                  <span style="font-size: 0.8rem; color: #aaa;">Terminal</span>
+                  <span style="font-size: 0.8rem; color: #aaa;">Browser</span>
+                </div>
+                <span style="font-size: 0.8rem; color: #aaa;">12:00 PM</span>
+              </div>
+              <div style="position: absolute; top: 32px; bottom: 0; left: 0; right: 0; background: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600') no-repeat center center; background-size: cover; padding: 40px; display: flex; flex-direction: column; gap: 20px;">
+                <!-- Desktop icons -->
+                <div style="display: flex; flex-direction: column; align-items: center; width: 64px; cursor: pointer;" onclick="alert('Opening Kali Linux Terminal Shell...')">
+                  <i data-lucide="terminal" style="width: 32px; height: 32px; color: var(--neon-blue);"></i>
+                  <span style="font-size: 0.75rem; text-shadow: 1px 1px 2px #000; text-align: center; margin-top: 4px;">Terminal</span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center; width: 64px; cursor: pointer;" onclick="alert('Opening vulnerable server connection...')">
+                  <i data-lucide="globe" style="width: 32px; height: 32px; color: var(--neon-green);"></i>
+                  <span style="font-size: 0.75rem; text-shadow: 1px 1px 2px #000; text-align: center; margin-top: 4px;">Browser</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CYBER PLAYGROUND PAGE -->
+    <section id="page-playground" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">CYBER PLAYGROUND</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Attack sandbox tools to generate payloads, encode text files, and parse signatures safely.</p>
+        
+        <div class="grid-2">
+          <!-- Payload generator panel -->
+          <div class="glass-panel" style="padding: 24px;">
+            <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-purple);">Reverse Shell Generator</h3>
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">LHOST (Attacker IP)</label>
+              <input type="text" id="shell-lhost" value="10.10.14.8" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace;">
+            </div>
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">LPORT</label>
+              <input type="text" id="shell-lport" value="4444" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace;">
+            </div>
+            <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+              <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="generateShellPayload('bash')">Bash shell</button>
+              <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="generateShellPayload('python')">Python shell</button>
+              <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="generateShellPayload('powershell')">Powershell</button>
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Payload command output</label>
+              <textarea id="shell-output" readonly rows="3" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: rgba(255,255,255,0.02); color: var(--neon-blue); font-family: monospace;"></textarea>
+            </div>
+          </div>
+
+          <!-- Exploit payload snippets -->
+          <div class="glass-panel" style="padding: 24px;">
+            <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-blue);">Attack Payloads Database</h3>
+            <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+              <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="loadPayloadSnippet('sqli')">SQL Injection</button>
+              <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="loadPayloadSnippet('xss')">Stored XSS</button>
+              <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="loadPayloadSnippet('xxe')">XXE injection</button>
+            </div>
+            <pre id="playground-payloads-display" style="border: 1px solid var(--border-glass); border-radius: 6px; padding: 12px; background: rgba(255,255,255,0.02); color: var(--neon-green); font-family: monospace; font-size: 0.9rem; height: 180px; overflow-y: auto; margin: 0;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUILT-IN CYBERSECURITY TOOLS -->
+    <section id="page-tools" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">BUILT-IN CYBERSECURITY TOOLS</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Interactive versions of client-side encoders, decoders, generators, and vulnerability calculators.</p>
+        
+        <div class="grid-2">
+          <!-- Encoder/Decoder Panel -->
+          <div class="glass-panel" style="padding: 24px;">
+            <div class="tabs-header">
+              <button class="tab-btn active" id="btn-enc-b64" onclick="switchToolsTab('enc')">Encoders / Decoders</button>
+              <button class="tab-btn" id="btn-enc-jwt" onclick="switchToolsTab('jwt')">JWT Toolkit</button>
+              <button class="tab-btn" id="btn-enc-hash" onclick="switchToolsTab('hash')">Hash Tools</button>
+            </div>
+
+            <!-- Encoder inputs -->
+            <div id="tools-encoder-section">
+              <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Input Text</label>
+                <textarea id="tools-encoder-input" rows="3" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace;" placeholder="Enter message here..."></textarea>
+              </div>
+              <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+                <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="executeEncoder('b64encode')">Base64 Enc</button>
+                <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="executeEncoder('b64decode')">Base64 Dec</button>
+                <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="executeEncoder('urlencode')">URL Enc</button>
+                <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="executeEncoder('urldecode')">URL Dec</button>
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Output Result</label>
+                <textarea id="tools-encoder-output" readonly rows="3" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: rgba(255,255,255,0.02); color: var(--neon-green); font-family: monospace; cursor: text;"></textarea>
+              </div>
+            </div>
+
+            <!-- JWT Toolkit -->
+            <div id="tools-jwt-section" style="display: none;">
+              <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Header (JSON)</label>
+                <textarea id="jwt-tool-header" rows="2" style="width: 100%; padding: 6px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace; font-size: 0.85rem;">{"alg":"HS256","typ":"JWT"}</textarea>
+              </div>
+              <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Payload (JSON)</label>
+                <textarea id="jwt-tool-payload" rows="3" style="width: 100%; padding: 6px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace; font-size: 0.85rem;">{"sub":"1234567890","name":"John Doe","role":"student"}</textarea>
+              </div>
+              <button class="btn-cyber-primary" style="width: 100%; margin-bottom: 12px;" onclick="executeJwtToolkit()">Encode & Sign JWT</button>
+              <div>
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Signed JWT</label>
+                <textarea id="jwt-tool-output" readonly rows="2" style="width: 100%; padding: 6px; border-radius: 6px; border: 1px solid var(--border-glass); background: rgba(255,255,255,0.02); color: var(--neon-purple); font-family: monospace; font-size: 0.85rem;"></textarea>
+              </div>
+            </div>
+
+            <!-- Hash Tools -->
+            <div id="tools-hash-section" style="display: none;">
+              <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Generate Hash Input</label>
+                <input type="text" id="hash-tool-gen-input" placeholder="Text to hash..." style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+              </div>
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <button class="btn-cyber-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="generateToolHash('md5')">MD5</button>
+                <button class="btn-cyber-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="generateToolHash('sha256')">SHA256</button>
+              </div>
+              <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Generated Hash</label>
+                <input type="text" id="hash-tool-gen-output" readonly style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border-glass); background: rgba(255,255,255,0.02); color: var(--neon-green); font-family: monospace;">
+              </div>
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Crack Hash (MD5)</label>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="hash-tool-crack-input" placeholder="Paste hash..." style="flex: 1; padding: 8px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace;">
+                  <button class="btn-cyber-primary" style="padding: 8px 16px;" onclick="crackToolHash()">Decrypt</button>
+                </div>
+                <div id="hash-tool-crack-output" style="margin-top: 8px; font-weight: bold; color: var(--neon-blue);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Network Recon Simulator Panel -->
+          <div class="glass-panel" style="padding: 24px;">
+            <div class="tabs-header">
+              <button class="tab-btn active" id="btn-recon-dns" onclick="switchReconTab('dns')">DNS / Whois</button>
+              <button class="tab-btn" id="btn-recon-sub" onclick="switchReconTab('sub')">Subdomain Finder</button>
+              <button class="tab-btn" id="btn-recon-cvss" onclick="switchReconTab('cvss')">CVSS Calculator</button>
+            </div>
+
+            <!-- DNS / Whois -->
+            <div id="tools-recon-section">
+              <div style="margin-bottom: 16px;">
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Target Hostname / IP</label>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="tools-recon-host" value="secureaxis.com" style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace;">
+                  <button class="btn-cyber-primary" style="padding: 10px 16px;" onclick="runReconSim('dns')">DNS query</button>
+                  <button class="btn-cyber-primary" style="padding: 10px 16px;" onclick="runReconSim('whois')">Whois</button>
+                </div>
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Server Output</label>
+                <pre id="tools-recon-output" style="border: 1px solid var(--border-glass); border-radius: 6px; padding: 12px; background: rgba(255,255,255,0.02); color: var(--neon-blue); height: 154px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; margin: 0;"></pre>
+              </div>
+            </div>
+
+            <!-- Subdomain Finder -->
+            <div id="tools-sub-section" style="display: none;">
+              <div style="margin-bottom: 12px;">
+                <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Target Domain</label>
+                <div style="display: flex; gap: 8px;">
+                  <input type="text" id="subdomain-target-host" value="example.com" style="flex: 1; padding: 8px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace;">
+                  <button class="btn-cyber-primary" style="padding: 8px 16px;" onclick="runSubdomainFinder()">Find Hosts</button>
+                </div>
+              </div>
+              <pre id="subdomain-tool-output" style="border: 1px solid var(--border-glass); border-radius: 6px; padding: 12px; background: rgba(255,255,255,0.02); color: var(--neon-green); height: 180px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; margin: 0;"></pre>
+            </div>
+
+            <!-- CVSS Calculator -->
+            <div id="tools-cvss-section" style="display: none;">
+              <h4 style="font-size: 0.9rem; color: var(--neon-blue); margin-bottom: 12px;">Base Score Metrics Calculator</h4>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                <div>
+                  <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px;">Attack Vector (AV)</label>
+                  <select id="cvss-av" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;" onchange="calculateCvss()">
+                    <option value="0.85">Network (N)</option>
+                    <option value="0.62">Adjacent (A)</option>
+                    <option value="0.55">Local (L)</option>
+                    <option value="0.20">Physical (P)</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px;">Attack Complexity (AC)</label>
+                  <select id="cvss-ac" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;" onchange="calculateCvss()">
+                    <option value="0.77">Low (L)</option>
+                    <option value="0.44">High (H)</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border-glass); border-radius: 8px; background: rgba(255,255,255,0.01);">
+                <div>
+                  <span style="font-weight: bold; font-family: Orbitron; font-size: 1.1rem; color: var(--neon-purple);" id="cvss-score-display">CVSS Base: 7.8</span>
+                  <span style="display: block; font-size: 0.75rem; color: var(--text-secondary);" id="cvss-vector-display">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</span>
+                </div>
+                <div style="padding: 4px 12px; background: var(--neon-pink); color: #000; font-weight: bold; border-radius: 20px; font-size: 0.8rem; text-transform: uppercase;" id="cvss-severity-display">High</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CVE Exploit DB Search Tool -->
+        <div class="glass-panel" style="padding: 24px; margin-top: 32px;">
+          <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-purple);"><i data-lucide="search" style="width: 18px; vertical-align: middle;"></i> CVE / Exploit DB Search Engine</h3>
+          <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+            <input type="text" id="cve-search-input" placeholder="Search vulnerability index... (e.g. Log4j, CVE-2021-44228, Dirty Pipe)" style="flex: 1; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+            <button class="btn-cyber-primary" style="padding: 12px 24px;" onclick="runCveSearch()">Execute Query</button>
+          </div>
+          <div id="cve-search-results" style="display: flex; flex-direction: column; gap: 16px;">
+            <!-- Results dynamically inserted -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. AI CYBER ASSISTANT PAGE -->
+    <section id="page-ai" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container" style="max-width: 800px;">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">AI CYBER ASSISTANT</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Interact with your personal cybersecurity AI mentor to analyze code, explain exploits, and map career roadmaps.</p>
+        
+        <div class="chat-container">
+          <div class="chat-history" id="ai-chat-history">
+            <!-- Simulated greeting -->
+            <div class="chat-bubble ai">
+              <strong>SecureAxis Mentor:</strong> Greetings Agent. I am your specialized AI Assistant. Click one of the quick commands below or input a custom prompt to start security review analysis.
+            </div>
+          </div>
+          
+          <!-- Preset Quick Commands -->
+          <div style="padding: 8px 12px; background: var(--bg-secondary); border-top: 1px solid var(--border-glass); display: flex; gap: 8px; overflow-x: auto; white-space: nowrap;">
+            <button class="btn-cyber-secondary" style="padding: 4px 8px; font-size: 0.75rem;" onclick="sendQuickAiPrompt('cve')">Explain Log4Shell</button>
+            <button class="btn-cyber-secondary" style="padding: 4px 8px; font-size: 0.75rem;" onclick="sendQuickAiPrompt('reverse')">Generate Reverse Shell</button>
+            <button class="btn-cyber-secondary" style="padding: 4px 8px; font-size: 0.75rem;" onclick="sendQuickAiPrompt('script')">Review script security</button>
+          </div>
+
+          <div class="chat-input-area">
+            <input type="text" id="ai-chat-input" class="chat-input" placeholder="Ask about vulnerabilities, command parameters, exploits...">
+            <button class="btn-cyber-primary" style="padding: 10px 16px;" onclick="submitAiChatMessage()"><i data-lucide="send" style="width: 14px;"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CTF PLATFORM PAGE -->
+    <section id="page-ctf" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">CTF ARENA</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Submit flags to jeopardy styled cybersecurity capture-the-flag exercises.</p>
+        
+        <div class="grid-3" style="grid-template-columns: 2fr 1fr; gap: 24px;">
+          <!-- Jeopardy List -->
+          <div>
+            <div class="grid-2" id="ctf-grid-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Leaderboard widget -->
+          <div class="glass-panel" style="padding: 24px;">
+            <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-purple); display: flex; align-items: center; gap: 6px;">
+              <i data-lucide="trophy" style="color: var(--neon-purple);"></i> SCOREBOARD
+            </h3>
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--border-glass); color: var(--text-secondary);">
+                  <th style="padding: 8px 0;">Rank</th>
+                  <th>Agent Team</th>
+                  <th style="text-align: right;">Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">
+                  <td style="padding: 10px 0; color: var(--neon-blue);">#1</td>
+                  <td>BitRunners</td>
+                  <td style="text-align: right; font-weight: bold; color: var(--neon-green);">1450</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">
+                  <td style="padding: 10px 0; color: var(--neon-blue);">#2</td>
+                  <td>NullPointer</td>
+                  <td style="text-align: right; font-weight: bold; color: var(--neon-green);">1200</td>
+                </tr>
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.02);">
+                  <td style="padding: 10px 0; color: var(--neon-blue);">#3</td>
+                  <td>FSociety</td>
+                  <td style="text-align: right; font-weight: bold; color: var(--neon-green);">1050</td>
+                </tr>
+                <tr>
+                  <td style="padding: 10px 0; color: var(--text-secondary);">#4</td>
+                  <td>You (Agent)</td>
+                  <td style="text-align: right; font-weight: bold; color: var(--neon-green);" id="ctf-user-points">0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. BUG BOUNTY HUB PAGE -->
+    <section id="page-bugbounty" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">BUG BOUNTY HUB</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Configure active scans, view public bounty scopes, and write professional disclosure templates.</p>
+        
+        <div class="grid-3" style="grid-template-columns: 280px 1fr; gap: 24px;">
+          <!-- Left menu: Programs list -->
+          <div class="glass-panel" style="padding: 20px; align-self: start;">
+            <h4 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-purple);">ACTIVE PROGRAMS</h4>
+            <div id="bugbounty-programs-list" style="display: flex; flex-direction: column; gap: 12px;">
+              <!-- Filled dynamically -->
+            </div>
+          </div>
+
+          <!-- Right column: Program scope details & templates -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="glass-panel" style="padding: 24px;" id="bounty-program-details">
+              <h3 style="font-family: Orbitron; margin-bottom: 12px;" id="bounty-details-name">MegaBank International</h3>
+              <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px;">Max Reward: <span class="neon-text-green" id="bounty-details-max" style="font-weight: bold;">$15,000</span></p>
+              
+              <h4 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">Scope Domains</h4>
+              <ul style="list-style: none; margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px; font-family: monospace; color: var(--neon-blue);" id="bounty-details-domains"></ul>
+
+              <div class="grid-2">
+                <div>
+                  <h4 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">In Scope</h4>
+                  <ul id="bounty-details-inscope" style="padding-left: 16px; font-size: 0.9rem; color: var(--text-secondary);"></ul>
+                </div>
+                <div>
+                  <h4 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">Out of Scope</h4>
+                  <ul id="bounty-details-outscope" style="padding-left: 16px; font-size: 0.9rem; color: var(--text-secondary);"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recon Automator Widget -->
+            <div class="glass-panel" style="padding: 24px;">
+              <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-blue);"><i data-lucide="play" style="width: 18px; vertical-align: middle;"></i> Automated Recon Scanner</h3>
+              <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                <input type="text" id="recon-automator-target" value="target.com" style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace;">
+                <button class="btn-cyber-primary" style="padding: 10px 16px;" onclick="runReconAutomator()">Run Automator</button>
+              </div>
+              <div id="recon-automator-progress" style="display: none; height: 6px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; margin-bottom: 16px;">
+                <div style="height: 100%; width: 0%; background: var(--neon-blue); transition: width 0.1s linear;" id="recon-automator-bar"></div>
+              </div>
+              <pre id="recon-automator-logs" style="border: 1px solid var(--border-glass); border-radius: 6px; padding: 12px; background: rgba(255,255,255,0.02); color: var(--neon-green); height: 160px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; margin: 0; display: none;"></pre>
+            </div>
+
+            <!-- Vulnerability Report writer -->
+            <div class="glass-panel" style="padding: 24px;">
+              <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-purple);">Vulnerability Report Templates</h3>
+              <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="loadBountyReportTemplate(0)">Subdomain Takeover</button>
+                <button class="btn-cyber-secondary" style="padding: 6px 12px;" onclick="loadBountyReportTemplate(1)">Reflected XSS</button>
+              </div>
+              <textarea id="bounty-template-writer" rows="8" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: monospace; font-size: 0.85rem;"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. CAREER CENTER PAGE -->
+    <section id="page-career" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">CAREER & RESUME PORTAL</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Practice technical interviews, optimize resumes, and explore open roles.</p>
+        
+        <div class="grid-2">
+          <!-- Technical Q&A Interview Prep -->
+          <div class="glass-panel" style="padding: 24px;">
+            <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-blue);">Mock Interview Flashcards</h3>
+            <div id="career-questions-list" style="display: flex; flex-direction: column; gap: 16px;">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- ATS Resume Scanner widget -->
+          <div class="glass-panel" style="padding: 24px;">
+            <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-purple);">ATS Analyzer</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">Paste your resume text to scan for cybersecurity-related keywords (e.g. penetration testing, network, OWASP, encryption, vulnerability).</p>
+            <textarea id="ats-resume-input" rows="8" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit; margin-bottom: 16px;" placeholder="Paste resume plain text..."></textarea>
+            <button class="btn-cyber-primary" style="width: 100%;" onclick="runAtsScan()">Scan Resume Keywords</button>
+            <div id="ats-feedback-output" style="margin-top: 16px;"></div>
+          </div>
+        </div>
+
+        <!-- Internship and job boards -->
+        <div class="glass-panel" style="padding: 24px; margin-top: 32px;">
+          <h3 style="font-family: Orbitron; margin-bottom: 20px; color: var(--neon-green);">INTERNSHIPS & JOB PORTAL</h3>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border: 1px solid var(--border-glass); border-radius: 8px; background: rgba(255,255,255,0.01);">
+              <div>
+                <span class="glass-panel" style="font-size: 0.75rem; padding: 2px 8px; border-color: var(--neon-blue); color: var(--neon-blue); display: inline-block; margin-bottom: 6px;">Remote</span>
+                <h4 style="font-family: Orbitron; margin-bottom: 4px;">Associate Penetration Tester</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">SecureCorp Inc. • $75,000 - $90,000 / year</p>
+              </div>
+              <button class="btn-cyber-primary" style="font-size: 0.85rem; padding: 8px 16px;" onclick="alert('Applications portal tunnel established. Sending profile parameters...')">Apply Now</button>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border: 1px solid var(--border-glass); border-radius: 8px; background: rgba(255,255,255,0.01);">
+              <div>
+                <span class="glass-panel" style="font-size: 0.75rem; padding: 2px 8px; border-color: var(--neon-purple); color: var(--neon-purple); display: inline-block; margin-bottom: 6px;">Internship</span>
+                <h4 style="font-family: Orbitron; margin-bottom: 4px;">Junior Blue Team Analyst (Co-op)</h4>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">DefenseSystems Ltd. • Paid Internship</p>
+              </div>
+              <button class="btn-cyber-primary" style="font-size: 0.85rem; padding: 8px 16px;" onclick="alert('Applications portal tunnel established. Sending profile parameters...')">Apply Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. RESOURCES LIBRARY PAGE -->
+    <section id="page-resources" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">RESOURCES LIBRARY</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Access handbooks, cheat sheets, command references, and interactive security documents.</p>
+        
+        <div class="grid-3" style="grid-template-columns: 260px 1fr; gap: 24px;">
+          <!-- Handbooks selection -->
+          <div class="glass-panel" style="padding: 20px; align-self: start;">
+            <h4 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-blue);">HANDBOOKS</h4>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <button class="btn-cyber-secondary" style="width: 100%; text-align: left; justify-content: flex-start;" onclick="loadResourcesHandbook('linux-handbook')">Linux Handbook</button>
+              <button class="btn-cyber-secondary" style="width: 100%; text-align: left; justify-content: flex-start;" onclick="loadResourcesHandbook('web-handbook')">Web Security</button>
+            </div>
+          </div>
+
+          <!-- Handbook reader view -->
+          <div class="glass-panel" style="padding: 24px;">
+            <h3 style="font-family: Orbitron; margin-bottom: 20px; color: var(--neon-green);" id="handbook-title">Linux Command Line Cheat Sheet</h3>
+            <div id="handbook-content-area" style="display: flex; flex-direction: column; gap: 20px;">
+              <!-- Injected dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. COMMUNITY PAGE -->
+    <section id="page-community" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">COMMUNITY DISCUSSION BOARD</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Connect with other students, coordinate study teams, and share flags walkthroughs.</p>
+        
+        <div class="grid-3" style="grid-template-columns: 2fr 1fr; gap: 24px;">
+          <!-- Left side: Threads list and writer -->
+          <div>
+            <!-- Create Thread panel -->
+            <div class="glass-panel" style="padding: 20px; margin-bottom: 24px;">
+              <h4 style="font-family: Orbitron; margin-bottom: 12px; color: var(--neon-blue);">Post a New Discussion</h4>
+              <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                <input type="text" id="forum-thread-title" placeholder="Topic Title (e.g., Stuck on SQLi Authentication bypass...)" style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+                <select id="forum-thread-category" style="width: 140px; padding: 10px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit;">
+                  <option value="Labs Help">Labs Help</option>
+                  <option value="General">General</option>
+                  <option value="Study Groups">Study Groups</option>
+                </select>
+              </div>
+              <textarea id="forum-thread-content" placeholder="Describe your question or findings detailed..." rows="3" style="width: 100%; padding: 12px; border-radius: 6px; border: 1px solid var(--border-glass); background: var(--bg-tertiary); color: #fff; font-family: inherit; margin-bottom: 12px;"></textarea>
+              <button class="btn-cyber-primary" style="font-size: 0.85rem; padding: 8px 16px;" onclick="createNewForumThread()">Publish Thread</button>
+            </div>
+
+            <!-- Forums Stream -->
+            <div class="glass-panel" style="padding: 24px;">
+              <h3 style="font-family: Orbitron; margin-bottom: 20px; color: var(--neon-blue);">Recent Forum Activity</h3>
+              <div id="forum-threads-stream" style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Discord widget -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="glass-panel" style="padding: 24px; text-align: center;">
+              <i data-lucide="message-square" style="width: 48px; height: 48px; color: #5865F2; margin-bottom: 16px;"></i>
+              <h3 style="font-family: Orbitron; margin-bottom: 12px;">SECUREAXIS DISCORD</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Sync with over 15,000 active security operators. Join live discussions, team formations, and CTF schedules.</p>
+              <button class="btn-cyber-primary" style="background: #5865F2; color: #fff;" onclick="alert('Redirecting to Discord integration server authorization URL...')">Connect Discord</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. COMPANY BLOG PAGE -->
+    <section id="page-blog" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container" style="max-width: 800px;">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">SECUREAXIS BLOG & NEWS</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Read the latest security threat intelligence briefings, CVE analyses, and product updates.</p>
+        
+        <div id="blog-articles-container" style="display: flex; flex-direction: column; gap: 32px;">
+          <!-- Dynamically inserted -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. ADMIN PANEL PAGE -->
+    <section id="page-admin" class="page-section" style="display: none; padding: 40px 0;">
+      <div class="container">
+        <h2 style="font-family: Orbitron; margin-bottom: 12px;">ADMIN CONTROL CENTRE</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 32px;">Control system access roles, view platform registrations metrics, and check server configurations.</p>
+        
+        <div class="grid-3" style="margin-bottom: 32px;">
+          <div class="glass-panel" style="padding: 24px; text-align: center;">
+            <h4 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">Total Registrations</h4>
+            <span style="font-family: Orbitron; font-size: 2.2rem; font-weight: bold; color: var(--neon-blue);">24,503</span>
+          </div>
+          <div class="glass-panel" style="padding: 24px; text-align: center;">
+            <h4 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">Bounty Payouts</h4>
+            <span style="font-family: Orbitron; font-size: 2.2rem; font-weight: bold; color: var(--neon-green);">$168,400</span>
+          </div>
+          <div class="glass-panel" style="padding: 24px; text-align: center;">
+            <h4 style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px;">Simulated VM Hosts</h4>
+            <span style="font-family: Orbitron; font-size: 2.2rem; font-weight: bold; color: var(--neon-purple);">142 Running</span>
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding: 24px;">
+          <h3 style="font-family: Orbitron; margin-bottom: 16px; color: var(--neon-pink);">Agent Access Management</h3>
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-glass); color: var(--text-secondary);">
+                <th style="padding: 10px 0;">Agent ID</th>
+                <th>Call Sign</th>
+                <th>Role</th>
+                <th>XP Points</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.01);">
+                <td style="padding: 12px 0; font-family: monospace;">SA-3829-NEO</td>
+                <td>Neo (You)</td>
+                <td class="neon-text-pink" id="admin-user-role-display">ADMIN</td>
+                <td>500</td>
+                <td style="text-align: right;"><button class="btn-cyber-secondary" style="padding: 4px 8px; font-size: 0.8rem;" onclick="toggleAdminRole()">Demote to Student</button></td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.01);">
+                <td style="padding: 12px 0; font-family: monospace;">SA-1021-MTP</td>
+                <td>Morpheus</td>
+                <td class="neon-text-blue">STUDENT</td>
+                <td>12,450</td>
+                <td style="text-align: right;"><button class="btn-cyber-secondary" style="padding: 4px 8px; font-size: 0.8rem;" onclick="alert('Promoted user to Instructor.')">Promote</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="border-top: 1px solid var(--border-glass); padding: 40px 0; background: #07080c; text-align: center; margin-top: 80px; position: relative; z-index: 10;">
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">© 2026 SecureAxis. Built with advanced cybersecurity training specifications. All rights reserved.</p>
+    <p style="color: var(--text-muted); font-size: 0.8rem;">All laboratory instances are simulated environments designed strictly for ethical learning purposes.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

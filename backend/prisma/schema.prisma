@@ -1,0 +1,346 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  ADMIN
+  INSTRUCTOR
+  MENTOR
+  STUDENT
+  ORGANIZATION
+  MODERATOR
+  GUEST
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+enum PlanType {
+  FREE
+  PREMIUM
+  ENTERPRISE
+}
+
+enum VMStatus {
+  PROVISIONING
+  RUNNING
+  STOPPED
+  TERMINATED
+}
+
+model User {
+  id                String            @id @default(uuid())
+  email             String            @unique
+  passwordHash      String
+  name              String
+  role              Role              @default(STUDENT)
+  isEmailVerified   Boolean           @default(false)
+  emailVerifyToken  String?
+  resetToken        String?
+  resetTokenExpiry  DateTime?
+  mfaSecret         String?
+  mfaEnabled        Boolean           @default(false)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  // Relationships
+  profile           UserProfile?
+  sessions          UserSession[]
+  devices           Device[]
+  enrollments       Enrollment[]
+  labSubmissions    LabSubmission[]
+  vmInstances       VMInstance[]
+  ctfSubmissions    CtfSubmission[]
+  certificates      Certificate[]
+  payments          Payment[]
+  notes             SavedNote[]
+  threads           Thread[]
+  comments          Comment[]
+  teams             TeamMember[]
+  supportTickets    SupportTicket[]
+  auditLogs         AuditLog[]
+}
+
+model UserProfile {
+  id          String       @id @default(uuid())
+  userId      String       @unique
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  xp          Int          @default(0)
+  level       Int          @default(1)
+  streak      Int          @default(0)
+  coins       Int          @default(0)
+  lastActive  DateTime     @default(now())
+  badges      UserBadge[]
+  achievements UserAchievement[]
+}
+
+model UserSession {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshToken String    @unique
+  userAgent    String
+  ipAddress    String
+  createdAt    DateTime  @default(now())
+  expiresAt    DateTime
+}
+
+model Device {
+  id         String    @id @default(uuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceType String
+  ipAddress  String
+  lastActive DateTime  @default(now())
+}
+
+model Course {
+  id          String       @id @default(uuid())
+  title       String
+  description String
+  difficulty  Difficulty
+  bannerImage String?
+  xpReward    Int          @default(100)
+  createdAt   DateTime     @default(now())
+  modules     Module[]
+  enrollments Enrollment[]
+}
+
+model Module {
+  id       String   @id @default(uuid())
+  courseId String
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title    String
+  order    Int
+  lessons  Lesson[]
+}
+
+model Lesson {
+  id          String       @id @default(uuid())
+  moduleId    String
+  module      Module       @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title       String
+  contentHtml String
+  videoUrl    String?
+  pdfUrl      String?
+  order       Int
+  quizzes     Quiz[]
+  flashcards  Flashcard[]
+}
+
+model Quiz {
+  id            String   @id @default(uuid())
+  lessonId      String
+  lesson        Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  question      String
+  options       String[] // JSON array of options
+  correctOption Int
+  explanation   String?
+}
+
+model Flashcard {
+  id       String @id @default(uuid())
+  lessonId String
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  front    String
+  back     String
+}
+
+model Enrollment {
+  id               String    @id @default(uuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseId         String
+  course           Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  completedLessons String[]  // Array of completed lesson IDs
+  progressPercent  Float     @default(0.0)
+  startedAt        DateTime  @default(now())
+  completedAt      DateTime?
+}
+
+model Lab {
+  id          String          @id @default(uuid())
+  title       String
+  description String
+  objectives  String[]
+  hints       String[]
+  walkthrough String
+  difficulty  Difficulty
+  flagHash    String          // Hashed flag string for verification
+  xpReward    Int             @default(50)
+  dockerImage String
+  submissions LabSubmission[]
+}
+
+model LabSubmission {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  labId         String
+  lab           Lab      @relation(fields: [labId], references: [id], onDelete: Cascade)
+  isCorrect     Boolean
+  submittedFlag String
+  timeTaken     Int      // seconds
+  submittedAt   DateTime @default(now())
+}
+
+model VMInstance {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  templateName String
+  instanceIp   String?
+  status       VMStatus @default(PROVISIONING)
+  createdAt    DateTime @default(now())
+  expiresAt    DateTime
+}
+
+model CtfChallenge {
+  id          String          @id @default(uuid())
+  title       String
+  category    String
+  description String
+  flag        String
+  points      Int
+  hints       String[]
+  submissions CtfSubmission[]
+}
+
+model CtfSubmission {
+  id          String       @id @default(uuid())
+  userId      String
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challengeId String
+  challenge   CtfChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  isCorrect   Boolean
+  submittedAt DateTime     @default(now())
+}
+
+model Team {
+  id       String       @id @default(uuid())
+  name     String       @unique
+  joinCode String       @unique
+  members  TeamMember[]
+}
+
+model TeamMember {
+  id       String  @id @default(uuid())
+  teamId   String
+  team     Team    @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  userId   String  @unique
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isLeader Boolean @default(false)
+}
+
+model Certificate {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String
+  issueDate     DateTime @default(now())
+  credentialUrl String   @unique
+}
+
+model Badge {
+  id          String      @id @default(uuid())
+  name        String      @unique
+  description String
+  iconUrl     String
+  profiles    UserBadge[]
+}
+
+model UserBadge {
+  id        String      @id @default(uuid())
+  profileId String
+  profile   UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  badgeId   String
+  badge     Badge       @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+  earnedAt  DateTime    @default(now())
+}
+
+model Achievement {
+  id          String            @id @default(uuid())
+  name        String            @unique
+  description String
+  xpReward    Int
+  profiles    UserAchievement[]
+}
+
+model UserAchievement {
+  id            String      @id @default(uuid())
+  profileId     String
+  profile       UserProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  earnedAt      DateTime    @default(now())
+}
+
+model SavedNote {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  content   String
+  updatedAt DateTime @updatedAt
+}
+
+model Thread {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  content   String
+  category  String
+  createdAt DateTime  @default(now())
+  comments  Comment[]
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  threadId  String
+  thread    Thread   @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model Payment {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount    Float
+  currency  String   @default("USD")
+  planType  PlanType
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model SupportTicket {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject     String
+  message     String
+  status      String   @default("OPEN")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action    String
+  ipAddress String
+  timestamp DateTime @default(now())
+}

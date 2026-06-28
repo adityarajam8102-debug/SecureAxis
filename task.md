@@ -1,0 +1,28 @@
+# SecureAxis Development Tasks
+
+- [ ] Project Setup & Package Configurations
+    - [ ] Create root `package.json` with workspace configuration
+    - [ ] Initialize frontend project (`apps/web`) using Next.js, TypeScript, Tailwind
+    - [ ] Initialize backend project (`apps/server`) with TypeScript and Express
+    - [ ] Set up database package (`packages/db`) with Prisma
+- [ ] Database Implementation
+    - [ ] Set up `packages/db/prisma/schema.prisma`
+    - [ ] Generate Prisma Client
+- [ ] Backend Implementation (`apps/server`)
+    - [ ] Configure `tsconfig.json` & server server script
+    - [ ] Implement middleware (auth, rate limits, error handler)
+    - [ ] Implement controllers (auth, tools, labs, ai)
+    - [ ] Setup routes and server entry point
+- [ ] Frontend Implementation (`apps/web`)
+    - [ ] Setup global styles (cyberpunk dark theme, gradients, animations)
+    - [ ] Create shared components (Navbar, Footer, Sidebar, Cards, Glowing Buttons)
+    - [ ] Implement landing page (Hero, Stats, Testimonials, Roadmap Explorer)
+    - [ ] Implement authentication pages (Login, Register)
+    - [ ] Implement user dashboard (Progress, Stats, Streaks, Daily Challenges)
+    - [ ] Implement Interactive Cybersecurity Roadmaps view
+    - [ ] Implement Courses and Labs views
+    - [ ] Implement Built-in Interactive Tools (Nmap, DNS, Hash Generator, JWT Decoder, etc.)
+    - [ ] Implement AI Cyber Assistant Chat interface
+- [ ] Integration and Verification
+    - [ ] Connect frontend components with mock or actual server endpoints
+    - [ ] Verify responsive layouts and theme aesthetics
